@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automação de Emails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-robot"></i> Automação de Emails</h1>
+            <p>Extraia emails de sites e envie mensagens personalizadas automaticamente</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="extract">
+                <i class="fas fa-search"></i> 1. Extração
+            </button>
+            <button class="tab-btn" data-tab="send">
+                <i class="fas fa-paper-plane"></i> 2. Envio
+            </button>
+        </div>
+
+        <!-- Tab 1: Extração -->
+        <div id="extract" class="tab-content active">
+            <div class="form-group">
+                <label for="urls">URLs dos Sites (uma por linha):</label>
+                <textarea id="urls" placeholder="https://exemplo.com.br&#10;https://outro-site.com">https://www.python.org/community/</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Opções:</label>
+                <div style="margin-bottom: 10px;">
+                    <input type="checkbox" id="contact-pages" checked>
+                    <label for="contact-pages" style="display:inline;">Procurar em páginas de Contato/Trabalhe Conosco</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="headless">
+                    <label for="headless" style="display:inline;">Modo Headless (Navegador oculto)</label>
+                </div>
+            </div>
+
+            <button id="extract-btn" class="btn btn-primary btn-block">
+                <i class="fas fa-play"></i> Iniciar Extração
+            </button>
+        </div>
+
+        <!-- Tab 2: Envio -->
+        <div id="send" class="tab-content">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> 
+                <strong>Importante:</strong> Para usar o Gmail, você precisa gerar uma 
+                <a href="https://myaccount.google.com/apppasswords" target="_blank">Senha de Aplicativo</a>.
+                Não use sua senha normal!
+            </div>
+
+            <div class="form-group">
+                <label>Destinatários (<span id="recipient-count">0</span>):</label>
+                <div id="email-list" style="max-height: 100px; overflow-y: auto; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+                    <em style="color: #95a5a6;">Nenhum email extraído ainda...</em>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="gmail-email">Seu Email Gmail:</label>
+                <input type="email" id="gmail-email" placeholder="seu.email@gmail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="gmail-password">Senha de Aplicativo:</label>
+                <input type="password" id="gmail-password" placeholder="xxxx xxxx xxxx xxxx">
+                <div class="help-text">Gere em: Conta Google > Segurança > Verificação em duas etapas > Senhas de app</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email-subject">Assunto do Email:</label>
+                <input type="text" id="email-subject" placeholder="Oportunidade de Parceria">
+            </div>
+
+            <div class="form-group">
+                <label for="email-body">Corpo do Email:</label>
+                <textarea id="email-body" placeholder="Olá,&#10;&#10;Gostaria de apresentar..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Anexo (Opcional):</label>
+                <div class="file-upload">
+                    <input type="file" id="attachment" style="display: none;">
+                    <label for="attachment" id="file-label" style="cursor: pointer; display: block;">
+                        <i class="fas fa-cloud-upload-alt"></i> Clique para escolher arquivo (CV, PDF, etc)
+                    </label>
+                </div>
+            </div>
+
+            <button id="send-btn" class="btn btn-success btn-block" style="background-color: var(--success-color); color: white;">
+                <i class="fas fa-paper-plane"></i> Enviar Emails
+            </button>
+        </div>
+
+        <!-- Progress & Logs -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="status-text">Processando...</div>
+        </div>
+
+        <div class="results-area">
+            <h3><i class="fas fa-terminal"></i> Log de Atividades</h3>
+            <div id="log-container" class="log-container">
+                <!-- Logs aparecerão aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

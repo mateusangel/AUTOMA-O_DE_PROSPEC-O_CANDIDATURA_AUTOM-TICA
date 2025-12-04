@@ -1,0 +1,27 @@
+{
+  "resultados": [
+    {
+      "url": "https://www.totvs.com/",
+      "emails": [
+        "totvs@ideal-axicom.com"
+      ],
+      "sucesso": true,
+      "erro": null,
+      "timestamp": "2025-12-03T21:30:07.846968"
+    },
+    {
+      "url": "https://www.cittua.com/",
+      "emails": [],
+      "sucesso": true,
+      "erro": null,
+      "timestamp": "2025-12-03T21:30:13.705421"
+    }
+  ],
+  "emails_unicos": [
+    "totvs@ideal-axicom.com"
+  ],
+  "timestamp": "2025-12-03T21:30:24.831461",
+  "total_sites": 2,
+  "sites_sucesso": 2,
+  "total_emails": 1
+}

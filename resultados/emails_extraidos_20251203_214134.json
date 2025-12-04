@@ -1,0 +1,20 @@
+{
+  "resultados": [
+    {
+      "url": "https://www.totvs.com/",
+      "emails": [
+        "totvs@ideal-axicom.com"
+      ],
+      "sucesso": true,
+      "erro": null,
+      "timestamp": "2025-12-03T21:41:24.793791"
+    }
+  ],
+  "emails_unicos": [
+    "totvs@ideal-axicom.com"
+  ],
+  "timestamp": "2025-12-03T21:41:34.925121",
+  "total_sites": 1,
+  "sites_sucesso": 1,
+  "total_emails": 1
+}
